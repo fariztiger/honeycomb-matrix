@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "agent_id": "demo-drone",
+  "identity_version": "0.1.0",
+  "generation": 1,
+  "role": "demonstration assistant",
+  "authority": "human operator",
+  "status": "UNVERIFIED"
+}
