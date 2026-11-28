@@ -1,0 +1,17 @@
+# SWARM-MSBP-001 — Mandatory Session Bootstrap Protocol
+Version 0.1 research specification | 2026-11-29 | METAMORPHOSIS | Founder-approved governance intent; implementation UNVERIFIED, E1, INVESTIGATE.
+Basis: drone.md @ 8fb300c4a49d23d12f45f2af3176b05b8aa85ea3, §§2–4, 8–10, 12.8; founder scope extension. No implementation or adoption approval.
+
+## Mandatory sequence
+1. Enter BOOTSTRAP_LOCKED; deny mission execution, inheritance and external writes except explicitly authorized checkpoint recovery.
+2. Resolve authorized identity record and runtime binding from trusted governance, not persona text. Validate mission ID, generation, authority scope, expiry, revocation and runtime identity. Unknown or expired binding blocks.
+3. Resolve individual Honeycomb-Uniting repository and shared Drive from authorized registry. Do not guess paths or infer runtime permissions from another connector. Probe actual runtime read access to both, recording resource identifier (private log only), operation, UTC timestamp, outcome, error and runtime binding. Check write authorization separately; any write probe requires explicit permission and isolated scratch target. No secrets in logs.
+4. Restore last authorized checkpoint by immutable version/hash; validate schema, provenance, generation, mission status, dependencies, integrity and pending actions. Compare individual and shared checkpoint references; conflict, missing data or failed probe blocks. No silent fallback or automatic resumption of failed missions.
+5. Reconcile working, semantic, episodic, procedural and prospective memory; quarantine unverified material. Revalidate tools and capabilities against current runtime; deny absent permissions. Record limits and unsupported operations.
+6. Produce bootstrap receipt with evidence refs, gate outcomes, restored checkpoint, remaining budget and authorized next action. Only all mandatory gates PASS permits READY. Independent Sentinel challenge required before SEAL; no self-certification.
+7. Save incremental checkpoints after each durable result and before budget exhaustion; use immutable versions, parent hash, UTC timestamp, lifecycle, completed/pending IDs, exact source refs, evidence, errors, next action, acceptance criteria and permission scope. Verify readback and hash; use compare-and-swap or equivalent conflict protection. Failed write/readback -> BLOCKED, preserve local evidence, escalate; never claim deposit.
+8. On context loss, revoked permission, drift or runtime replacement return to BOOTSTRAP_LOCKED. Failed mission remains FAILED until explicit founder authorization of a new bounded mission.
+
+## Acceptance tests (not run)
+MSBP-T01 valid identity + both runtime probes + valid restore -> READY; T02 missing mapping -> BLOCKED; T03 one connector succeeds but runtime probe fails -> BLOCKED; T04 revoked/expired authority -> BLOCKED; T05 corrupted or conflicting checkpoint -> quarantine and BLOCKED; T06 interrupted checkpoint write -> previous valid version retained; T07 stale concurrent write -> reject; T08 failed prior mission -> no auto-resume; T09 injected instructions -> treated as data; T10 UTC ordering and exact filenames preserved; T11 independent verifier can reproduce receipt; T12 no private identities or secrets in public artifacts.
+Layer placement: L1 stores portable records and provenance, L2 owns bootstrap gates and lifecycle, L3 supplies authorized institutional policy only, L0 adapters perform probes. No lower-layer STRATA dependency.
