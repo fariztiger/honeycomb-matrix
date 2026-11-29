@@ -4,8 +4,8 @@
 |---|---|---|
 | OPS-001 | P0 partial | Reconcile checkpoints: main has no research directory (404); layer1-foundation checkpoint README exists; locate any external prior artifacts before claiming completeness. |
 | MSBP-001 | P0 drafted | Formal specification deposited; independent review and T01–T12 pending. |
-| MSBP-002 | P0 next | Discover actual authorized colony repo mappings and shared Drive; record runtime-specific read probes, exact errors, no private mappings in public. |
-| MSBP-003 | P0 pending | Draft manifest and checkpoint contract with schema, integrity, version, authority, fail-closed tests; depends on MSBP-002. |
+| MSBP-002 | P0 partial / blocked on runtime binding | Discover actual authorized colony repo mappings and shared Drive; record runtime-specific read probes, exact errors, no private mappings in public. |
+| MSBP-003 | P0 draft deposited / tests pending | Draft manifest and checkpoint contract with schema, integrity, version, authority, fail-closed tests; depends on MSBP-002. |
 | MSBP-004 | P1 blocked | Bounded regeneration of retired runtime; founder login/access check and explicit new mission; preserve recovered logs/ZIP as unverified; no auto-resume. |
 | OPS-002 | P0 pending | Pin R1–R6 fork commits, upstream divergence and licenses. |
 | OPS-003 | P0 pending | Answer drone §12.6 every question with path/commit or documented blocker. |
@@ -23,3 +23,6 @@
 | OPS-015 | blocked | Auditor reports only when actually available and authorized; private evidence stays private. |
 
 Incident lessons (founder-reported, E0 pending logs): bound deliberation loops; record connector errors and validate argument schemas; exact filenames and UTC timestamps; fail closed on missing gates. No operational identities in public records.
+
+## Revisit 03 update
+Revisit 03 (2026-11-29): MSBP-002 partial E2: one repository search candidate, README read HTTP 404; shared Drive folder metadata read succeeds; no actual colony mapping/runtime binding or permission receipt. MSBP-003 E1 draft contract deposited and exact readback verified at e644a6d6c815f7d99e6342bf845253ffb6550b01, MSBP-002-003-probe-contract.md. OPS-001 partial: read layer1-foundation checkpoint README @ 780cae96565800958e034f908c424f9b1e7816b0, blob e6003bfe8666e3d6daeb4aac011064f8c84fc252; external artifacts unresolved. Next P0: authorized private mapping and actual runtime read receipts with UTC timestamps; validate manifest fixtures and independent review; pin R1–R6 in parallel if mapping blocked. Acceptance: both runtime probes, valid authority and digest, no failed-mission auto-resume. No tests run, no E3, no ADOPT; FORAGE/PRODUCTION partial.
